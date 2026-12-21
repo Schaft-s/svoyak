@@ -1,0 +1,10 @@
+services:
+  birthday:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "18773:18773"
+    environment:
+      PUBLIC_URL: "${PUBLIC_URL:-http://localhost:18773}"
+    volumes:
+      - ./data:/app/data

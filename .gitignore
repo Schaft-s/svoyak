@@ -1,0 +1,14 @@
+node_modules/
+data/
+data-test/
+backups/
+*.log
+
+.venv/
+
+ACCESS.md
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+qa/screenshots/

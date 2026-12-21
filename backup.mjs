@@ -1,0 +1,5 @@
+import {DatabaseSync} from 'node:sqlite';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';
+const root=path.dirname(fileURLToPath(import.meta.url));const stamp=new Date().toISOString().replace(/[:.]/g,'-');const dest=path.join(root,'backups',stamp);fs.mkdirSync(dest,{recursive:true,mode:0o700});
+const db=new DatabaseSync(path.join(root,'data/game.sqlite'));const snapshot=path.join(dest,'game.sqlite');db.exec("VACUUM INTO '"+snapshot.replaceAll("'","''")+"'");db.close();
+fs.copyFileSync(path.join(root,'data/access.json'),path.join(dest,'access.json'));fs.chmodSync(path.join(dest,'access.json'),0o600);fs.cpSync(path.join(root,'data/uploads'),path.join(dest,'uploads'),{recursive:true});fs.cpSync(path.join(root,'content'),path.join(dest,'content'),{recursive:true});
+console.log('Backup created:',dest);console.log('Restore only while stopped: copy game.sqlite, access.json, uploads into data; content into content. Keep app/media alongside.');

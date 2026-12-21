@@ -1,0 +1,15 @@
+node_modules
+data
+data-test
+backups
+test
+*.log
+
+.venv/
+
+ACCESS.md
+.git
+.env
+.env.*
+*.sqlite
+*.sqlite-*
